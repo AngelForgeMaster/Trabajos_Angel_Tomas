@@ -51,7 +51,7 @@ export default function Proyectos() {
   };
 
   const handleEliminar = async (id) => {
-    if (!window.confirm("¿Eliminar este proyecto?")) return;
+    if (!window.confirm("¿Eliminar esta parcela?")) return;
     try {
       await deleteProyecto(id); cargarProyectos();
     } catch { setError("Error al eliminar proyecto."); }
@@ -67,7 +67,7 @@ export default function Proyectos() {
   return (
     <div className="container-fluid py-3">
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <h2 className="mb-0">Proyectos</h2>
+        <h2 className="mb-0">🌿 Parcelas</h2>
         {esAdmin && (
           <button className="btn btn-success" onClick={handleExportar}>
             Exportar a Excel
@@ -77,22 +77,22 @@ export default function Proyectos() {
       {error && <div className="alert alert-danger">{error}</div>}
       <form onSubmit={handleCrear} className="row g-2 mb-4">
         <div className="col-md-4">
-          <input className="form-control" placeholder="Nombre"
+          <input className="form-control" placeholder="Nombre de la parcela"
             value={nombre} onChange={e => setNombre(e.target.value)} required />
         </div>
         <div className="col-md-5">
-          <input className="form-control" placeholder="Descripción"
+          <input className="form-control" placeholder="Área (hectáreas)"
             value={descripcion} onChange={e => setDesc(e.target.value)} />
         </div>
         <div className="col-md-3">
-          <button className="btn btn-primary w-100">Crear</button>
+          <button className="btn btn-primary w-100">Crear Parcela</button>
         </div>
       </form>
       <table className="table table-bordered">
         <thead className="table-dark">
           <tr>
-            <th>ID</th><th>Nombre</th><th>Descripción</th>
-            <th>Detalle</th>
+            <th>ID</th><th>Nombre</th><th>Área (ha)</th>
+            <th>Ver cultivos</th>
             {esAdmin && <th>Editar</th>}
             {esAdmin && <th>Eliminar</th>}
           </tr>
@@ -114,7 +114,7 @@ export default function Proyectos() {
               <td>
                 <button className="btn btn-info btn-sm"
                   onClick={() => navigate(`/proyectos/${p.id}`)}>
-                  Ver detalle
+                  Ver cultivos
                 </button>
               </td>
               {esAdmin && (<td>

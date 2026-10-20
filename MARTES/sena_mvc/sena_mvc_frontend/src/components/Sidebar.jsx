@@ -16,7 +16,7 @@ export default function Sidebar() {
   return (
     <div className="d-flex flex-column p-3 bg-dark text-white"
          style={{ width: 220, minHeight: "100vh" }}>
-      <h5 className="text-success mb-4">SENA MVC</h5>
+      <h5 className="text-success mb-4">🌱 Rural Agro</h5>
 
       <NavLink to="/dashboard" className="nav-link text-white mb-1">
         🏠 Dashboard
@@ -25,9 +25,9 @@ export default function Sidebar() {
       {esAdmin && (
         <>
           <NavLink to="/usuarios"      className="nav-link text-white mb-1">👥 Usuarios</NavLink>
-          <NavLink to="/departamentos" className="nav-link text-white mb-1">🏢 Departamentos</NavLink>
-          <NavLink to="/proyectos"     className="nav-link text-white mb-1">📋 Proyectos</NavLink>
-          <NavLink to="/direcciones"   className="nav-link text-white mb-1">📍 Direcciones</NavLink>
+          <NavLink to="/departamentos" className="nav-link text-white mb-1">🌾 Fincas</NavLink>
+          <NavLink to="/proyectos"     className="nav-link text-white mb-1">🌿 Parcelas</NavLink>
+          <NavLink to="/direcciones"   className="nav-link text-white mb-1">🌽 Cultivos</NavLink>
         </>
       )}
 

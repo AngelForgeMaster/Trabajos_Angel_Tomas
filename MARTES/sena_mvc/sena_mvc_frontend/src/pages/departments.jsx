@@ -68,7 +68,7 @@ export default function Departments() {
   };
 
   const handleEliminar = async (id) => {
-    if (!window.confirm("¿Eliminar este departamento?")) return;
+    if (!window.confirm("¿Eliminar esta finca?")) return;
     try {
       await deleteDepartment(id);
       cargarDeptos();
@@ -85,7 +85,7 @@ export default function Departments() {
   return (
     <div className="container-fluid py-3">
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <h2 className="mb-0">Departamentos</h2>
+        <h2 className="mb-0">🌾 Fincas</h2>
         {esAdmin && (
           <button className="btn btn-success" onClick={handleExportar}>
             Exportar a Excel
@@ -95,23 +95,23 @@ export default function Departments() {
       {error && <div className="alert alert-danger">{error}</div>}
       <form onSubmit={handleCrear} className="row g-2 mb-4">
         <div className="col-md-4">
-          <input className="form-control" placeholder="Nombre"
+          <input className="form-control" placeholder="Nombre de la finca"
             value={nombre} onChange={e => setNombre(e.target.value)} required />
         </div>
         <div className="col-md-4">
-          <input className="form-control" placeholder="Código"
+          <input className="form-control" placeholder="Ubicación"
             value={codigo} onChange={e => setCodigo(e.target.value)} required />
         </div>
         <div className="col-md-4">
-          <button className="btn btn-primary w-100">Crear Departamento</button>
+          <button className="btn btn-primary w-100">Crear Finca</button>
         </div>
       </form>
 
       <table className="table table-bordered">
         <thead className="table-dark">
           <tr>
-            <th>ID</th><th>Nombre</th><th>Código</th>
-            <th>Dirección</th><th>Editar</th><th>Eliminar</th>
+            <th>ID</th><th>Nombre</th><th>Ubicación</th>
+            <th>Propietario</th><th>Editar</th><th>Eliminar</th>
           </tr>
         </thead>
         <tbody>
@@ -130,12 +130,12 @@ export default function Departments() {
               </td>
               <td>{editando === d.id
                 ? <select className="form-select form-select-sm"
-                    value={editDirId} onChange={e => setEditDirId(e.target.value)}>
-                    <option value="">Sin dirección</option>
-                    {direcciones.map(dir =>
-                      <option key={dir.id} value={dir.id}>{dir.nombre}</option>
-                    )}
-                  </select>
+                      value={editDirId} onChange={e => setEditDirId(e.target.value)}>
+                      <option value="">Sin cultivo asignado</option>
+                      {direcciones.map(dir =>
+                        <option key={dir.id} value={dir.id}>{dir.nombre}</option>
+                      )}
+                    </select>
                 : d.direccion?.nombre ?? <span className="text-muted">—</span>}
               </td>
               <td>{editando === d.id ? (

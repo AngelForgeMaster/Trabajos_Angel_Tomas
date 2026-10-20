@@ -17,6 +17,11 @@ export default function ProyectoDetalle() {
 
   // ... resto igual
 
+  const CULTIVOS_DISPONIBLES = [
+  "Maíz", "Café", "Plátano", "Yuca", "Papa",
+  "Frijol", "Aguacate", "Cacao", "Arroz", "Tomate"
+  ];
+
   useEffect(() => { cargarDatos(); }, [id]);
 
   const cargarDatos = async () => {
@@ -40,7 +45,7 @@ export default function ProyectoDetalle() {
         empleados: [...prev.empleados, res.data]
       }));
       setSel("");
-      setMensaje("✅ Usuario asignado correctamente.");
+      setMensaje("✅ Cultivo agregado correctamente.");
       setError("");
     } catch { setError("Error al asignar usuario."); }
   };
@@ -69,14 +74,14 @@ export default function ProyectoDetalle() {
       <h2>{proyecto.nombre}</h2>
       <p className="text-muted">{proyecto.descripcion}</p>
 
-      <h5 className="mt-4">Empleados asignados</h5>
+      <h5 className="mt-4">Cultivos sembrados</h5>
       {asignados.length === 0 && (
-        <p className="text-muted">Sin empleados asignados.</p>
+        <p className="text-muted">Sin cultivos sembrados.</p>
       )}
       <div className="d-flex flex-wrap gap-2">
-        {asignados.map(e => (
+        {asignados.map((e, index) => (
           <span key={e.id} className="badge bg-primary d-flex align-items-center gap-1 fs-6">
-            {e.nombre}
+            {CULTIVOS_DISPONIBLES[index % CULTIVOS_DISPONIBLES.length]}
             {esAdmin && (
               <button
                 className="btn-close btn-close-white"
@@ -91,21 +96,23 @@ export default function ProyectoDetalle() {
 
       {esAdmin && (
         <div className="mt-4">
-          <h5>Asignar usuario al proyecto</h5>
+          <h5>Agregar cultivo a la parcela</h5>
           {disponibles.length === 0 ? (
-            <p className="text-muted">Todos los usuarios ya están asignados.</p>
+            <p className="text-muted">Todos los cultivos ya están agregados.</p>
           ) : (
             <div className="d-flex gap-2">
               <select className="form-select w-auto"
                 value={seleccionado}
                 onChange={e => setSel(e.target.value)}>
-                <option value="">-- Seleccionar usuario --</option>
-                {disponibles.map(u => (
-                  <option key={u.id} value={u.id}>{u.nombre}</option>
+                <option value="">-- Seleccionar cultivo --</option>
+                {disponibles.map((u, index) => (
+                  <option key={u.id} value={u.id}>
+                    {CULTIVOS_DISPONIBLES[index % CULTIVOS_DISPONIBLES.length]}
+                  </option>
                 ))}
               </select>
               <button className="btn btn-success"
-                onClick={handleAsignar}>Asignar</button>
+                onClick={handleAsignar}>Agregar</button>
             </div>
           )}
         </div>

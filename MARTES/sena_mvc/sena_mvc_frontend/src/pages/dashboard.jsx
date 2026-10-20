@@ -84,16 +84,16 @@ function DashboardAdmin() {
 
   return (
     <div className="container-fluid py-3">
-      <h2 className="mb-4">📊 Dashboard - Administrador</h2>
+      <h2 className="mb-4">📊 Dashboard - Rural Agro</h2>
 
       {error && <div className="alert alert-danger">{error}</div>}
 
       <div className="row g-3 mb-4">
-        <StatCard label="Usuarios"      value={usuarios.length}      icon="👥" color="primary" />
-        <StatCard label="Proyectos"     value={proyectos.length}     icon="📋" color="success" />
-        <StatCard label="Departamentos" value={departamentos.length} icon="🏢" color="warning" />
+        <StatCard label="Usuarios"  value={usuarios.length}      icon="👥" color="primary" />
+        <StatCard label="Parcelas"  value={proyectos.length}     icon="🌿" color="success" />
+        <StatCard label="Fincas"    value={departamentos.length} icon="🌾" color="warning" />
         <StatCard
-          label="Promedio empleados/proyecto"
+          label="Promedio cultivos/parcela"
           value={proyectos.length ? (empleadosPorProyecto.reduce((s, p) => s + p.value, 0) / proyectos.length).toFixed(1) : 0}
           icon="📈"
           color="info"
@@ -104,7 +104,7 @@ function DashboardAdmin() {
         <div className="col-12 col-lg-5">
           <div className="card shadow-sm h-100">
             <div className="card-body">
-              <h5 className="card-title">Usuarios por rol</h5>
+              <h5 className="card-title">Usuarios por departamento</h5>
               <DonutChart data={porRol} />
             </div>
           </div>
@@ -113,7 +113,7 @@ function DashboardAdmin() {
         <div className="col-12 col-lg-7">
           <div className="card shadow-sm h-100">
             <div className="card-body">
-              <h5 className="card-title">Usuarios por departamento</h5>
+              <h5 className="card-title">Usuarios por finca</h5>
               <BarChart data={usuariosPorDepartamento} color={COLOR_PRIMARIO} />
             </div>
           </div>
@@ -122,7 +122,7 @@ function DashboardAdmin() {
         <div className="col-12">
           <div className="card shadow-sm">
             <div className="card-body">
-              <h5 className="card-title">Empleados asignados por proyecto</h5>
+              <h5 className="card-title">Cultivos sembrados por parcela</h5>
               <BarChart data={empleadosPorProyecto} color={COLOR_SECUNDARIO} />
             </div>
           </div>
@@ -183,19 +183,19 @@ function DashboardUsuario() {
       {error && <div className="alert alert-danger">{error}</div>}
 
       <div className="row g-3 mb-4">
-        <StatCard label="Mis proyectos"  value={proyectos.length}    icon="📋" color="primary" />
+        <StatCard label="Mis parcelas"  value={proyectos.length}    icon="🌿" color="primary" />
         <StatCard label="Compañeros"     value={companerosUnicos}    icon="🤝" color="success" />
       </div>
 
       {proyectos.length === 0 ? (
         <div className="alert alert-info">
-          No estás asignado a ningún proyecto todavía. Contacta al administrador
-          para que te agregue a un proyecto.
+          No estás asignado a ninguna parcela todavía. Contacta al administrador
+          para que te agregue a una parcela.
         </div>
       ) : (
         <div className="card shadow-sm">
           <div className="card-body">
-            <h5 className="card-title">Compañeros por proyecto</h5>
+            <h5 className="card-title">Colaboradores por parcela</h5>
             <BarChart data={companerosPorProyecto} color={COLOR_PRIMARIO} />
           </div>
         </div>

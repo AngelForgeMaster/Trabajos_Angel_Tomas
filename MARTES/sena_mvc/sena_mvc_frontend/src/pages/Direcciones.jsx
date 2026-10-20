@@ -22,7 +22,7 @@ export default function Direcciones() {
     try {
       const res = await getDirecciones();
       setDirecciones(res.data);
-    } catch { setError("Error al cargar direcciones."); }
+    } catch { setError("Error al cargar cultivos."); }
   };
 
   const handleCrear = async (e) => {
@@ -39,14 +39,14 @@ export default function Direcciones() {
     try {
       await updateDireccion(id, { nombre: editNombre });
       setEditando(null); cargarDirecciones();
-    } catch { setError("Error al actualizar dirección."); }
+    } catch { setError("Error al actualizar cultivo."); }
   };
 
   const handleEliminar = async (id) => {
-    if (!window.confirm("¿Eliminar esta dirección?")) return;
+    if (!window.confirm("¿Eliminar este cultivo?")) return;
     try {
       await deleteDireccion(id); cargarDirecciones();
-    } catch { setError("Error al eliminar dirección."); }
+    } catch { setError("Error al eliminar cultivo."); }
   };
 
   const handleExportar = async () => {
@@ -59,7 +59,7 @@ export default function Direcciones() {
   return (
     <div className="container-fluid py-3">
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <h2 className="mb-0">Direcciones</h2>
+        <h2 className="mb-0">🌽 Cultivos</h2>
         {esAdmin && (
           <button className="btn btn-success" onClick={handleExportar}>
             Exportar a Excel
@@ -69,11 +69,11 @@ export default function Direcciones() {
       {error && <div className="alert alert-danger">{error}</div>}
       <form onSubmit={handleCrear} className="row g-2 mb-4">
         <div className="col-md-9">
-          <input className="form-control" placeholder="Nombre"
+          <input className="form-control" placeholder="Tipo de cultivo"
             value={nombre} onChange={e => setNombre(e.target.value)} required />
         </div>
         <div className="col-md-3">
-          <button className="btn btn-primary w-100">Crear Dirección</button>
+          <button className="btn btn-primary w-100">Crear Cultivo</button>
         </div>
       </form>
       <table className="table table-bordered">
