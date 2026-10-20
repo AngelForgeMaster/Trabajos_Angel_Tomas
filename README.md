@@ -117,3 +117,26 @@ Si no clonaste el proyecto completo y solo descargaste una carpeta específica (
 5. Haz clic en el botón verde **`Commit changes`**.
 
 ¡Y listo! Tus cambios se guardarán automáticamente en esa carpeta sin necesidad de tener todo el repositorio sincronizado en tu computadora.
+
+---
+
+## 📌 Notas del Autor
+
+Si llegaste hasta el final de este `README`, ¡te felicito! Casi nadie lee esta sección. 
+
+Quería aprovechar este espacio para contarte la historia detrás de este proyecto. Este repositorio nació de la necesidad constante de ayudarnos entre compañeros de clase. A veces, por cosas del destino, el trabajo u otras responsabilidades, alguno no alcanzaba a terminar una entrega (la vida puede ser dura a veces). 
+
+En un principio manejábamos todo por Google Drive. Todo comenzó cuando Tomás me pidió un trabajo y creé una carpeta compartida llamada `Trabajos_Angel_Tomas`. En ese Drive subimos muchos proyectos interesantes (algunos de ellos ni siquiera están en este repositorio aún, aunque tal vez los agregue en el futuro). Sin embargo, nos topamos con una gran limitación: subir código por ahí era muy demorado y, con la velocidad del internet, se volvía casi imposible. 
+
+De ahí surgió mi idea de migrar a GitHub (al principio no tenía ni idea de cómo usarlo, pero le agarré el tiro rápido). Creé la carpeta `Trabajos_Angel_Tomas` en mi escritorio y la vinculé con mi entorno del SENA a través de comandos en la terminal, seleccionando y subiendo los trabajos que consideré más útiles para mis compañeros.
+
+Con el tiempo me di cuenta de que los instructores del SENA suelen evaluar conceptos similares y proponer ejercicios muy parecidos. Por eso tomé la decisión de dejar este repositorio totalmente público. Hoy, **martes 20 de octubre de 2026**, prácticamente he terminado mi etapa lectiva en el SENA. Sé que en el futuro vendrán más aprendices y nuevas fichas, y estoy seguro de que este material les servirá de apoyo. Cuando pase a mi etapa práctica, me encargaré de regar la voz en redes sociales y con las nuevas fichas para que puedan acceder al repo.
+
+> ⚠️ **Una reflexión importante:** No me gustaría que los futuros aprendices vean este repositorio simplemente como una vía fácil para copiar, descargar todo y no esforzarse. Mi intención principal es que tengan una referencia clara, que puedan estudiar el código con calma y disponer de más tiempo sin sentir la presión aplastante del *"tengo que entregarlo ya"*, o que cuenten con un respaldo si algún día no alcanzan a terminar una entrega.
+
+En el futuro, tal vez agregue actualizaciones, comparta cómo me ha ido en la etapa práctica y laboral, añada más proyectos, o tal vez simplemente deje el repositorio tal como está. Sea cual sea el caso, espero de corazón que este material sea de gran ayuda para tu formación.
+
+*¡Muchos éxitos en tu camino como desarrollador!*
+
+**Atentamente,**  
+**Ángel Ficha 3229339**
