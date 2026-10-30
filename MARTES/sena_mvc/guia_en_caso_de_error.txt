@@ -26,7 +26,8 @@ python seed.py
 Credenciales de Administrador creadas por defecto:
 Correo: admin@sena.edu.co
 Contraseña: Admin123*
-
+tomas@soy.sena.edu.co
+tomas123
 
 2. Configuración del Frontend (React / Vite)
 Entrar a la carpeta del frontend:
