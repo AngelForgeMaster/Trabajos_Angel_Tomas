@@ -136,3 +136,12 @@ VIERNES/words/words casos cabeza de pescado.docx
 MARTES/evidencias_rural_agro/acceso a supabase.txt
 JUEVES/playbook_1_react/prueba_funcionando.png
 JUEVES/spicy/
+
+# Multimedia pesada
+*.mp4
+*.m4a
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
